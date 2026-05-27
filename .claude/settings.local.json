@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C d:/workspace/claude/SignalSimulation rev-parse HEAD)",
+      "Bash(PLUGIN_ROOT=\"C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5\" && ls \"$PLUGIN_ROOT/packages/core/dist/index.js\" 2>/dev/null && echo \"Core built: YES\" || echo \"Core built: NO\")",
+      "Read(//c/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/packages/core/dist/**)",
+      "Bash(mkdir -p d:/workspace/claude/SignalSimulation/.understand-anything/intermediate)",
+      "Bash(mkdir -p d:/workspace/claude/SignalSimulation/.understand-anything/tmp)",
+      "Read(//c/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/**)",
+      "Bash(pnpm --version)",
+      "Read(//d/ProgramData/nodejs/node_global/**)",
+      "Read(//d/ProgramData/nodejs/**)",
+      "Read(//c/Users/39851/AppData/Roaming/**)",
+      "Read(//c/Users/39851/AppData/Local/**)",
+      "Read(//d/ProgramData/nodejs//**)",
+      "Bash(corepack enable *)",
+      "Bash(node -e ' *)",
+      "Bash(pnpm approve-builds *)",
+      "Bash(pnpm --filter @understand-anything/core build)",
+      "Bash([ -f \"$PROJECT_ROOT/$p\" ])",
+      "Bash(break)",
+      "Bash(mkdir -p \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp\")",
+      "Bash(node \"C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/scan-project.mjs\" \"d:/workspace/claude/SignalSimulation\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-scan-files.json\")",
+      "Bash(node \"C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/extract-import-map.mjs\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-import-map-input.json\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-import-map-output.json\")",
+      "Bash(node -e \"const d=require\\('d:/workspace/claude/SignalSimulation/.understand-anything/intermediate/scan-result.json'\\); console.log\\('name:', d.name\\); console.log\\('totalFiles:', d.totalFiles, '\\(array length:', d.files.length + '\\)'\\); console.log\\('estimatedComplexity:', d.estimatedComplexity\\); console.log\\('filteredByIgnore:', d.filteredByIgnore\\); console.log\\('languages:', d.languages\\); console.log\\('frameworks:', d.frameworks\\); console.log\\('importMap entries:', Object.keys\\(d.importMap\\).length\\); console.log\\('description length:', d.description.length\\);\")",
+      "Bash(node C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/compute-batches.mjs d:/workspace/claude/SignalSimulation)",
+      "Bash(python C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/merge-batch-graphs.py d:/workspace/claude/SignalSimulation)",
+      "Bash(python3 C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/merge-batch-graphs.py d:/workspace/claude/SignalSimulation)",
+      "Read(//d/ProgramData/anaconda/Scripts/**)",
+      "Read(//d/ProgramData/anaconda/**)",
+      "Read(//c/Users/39851/anaconda3/**)",
+      "Bash(conda --version)",
+      "Bash(/d/ProgramData/anaconda/python.exe C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/merge-batch-graphs.py d:/workspace/claude/SignalSimulation)",
+      "Bash(python3 -c ' *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(node \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-arch-analyze.js\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-arch-input.json\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-arch-results.json\")",
+      "Bash(pnpm install *)",
+      "Bash(GRAPH_DIR=\"d:/workspace/claude/SignalSimulation\" npx vite --host 127.0.0.1)"
+    ],
+    "additionalDirectories": [
+      "d:\\workspace\\claude\\SignalSimulation\\.understand-anything\\tmp"
+    ]
+  }
+}

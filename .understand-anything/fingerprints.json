@@ -1,0 +1,581 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "no-git-repo",
+  "generatedAt": "2026-05-27T03:35:10.416Z",
+  "files": {
+    ".understand-anything/.understandignore": {
+      "filePath": ".understand-anything/.understandignore",
+      "contentHash": "882d49a3f6397d5697ab1118f7530f6442fa49fc0242493a3e8c769adb9263ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "build_dataset.py": {
+      "filePath": "build_dataset.py",
+      "contentHash": "e32c7331294f539e0276f965559194b2c28a7031b06aeff36e73395d04d6958c",
+      "functions": [
+        {
+          "name": "compute_four_representations",
+          "params": [
+            "rx"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "assign_splits",
+          "params": [
+            "n_per_group",
+            "ratio"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 75
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "h5py",
+          "specifiers": [
+            "h5py"
+          ]
+        },
+        {
+          "source": "jamsim.config",
+          "specifiers": [
+            "FS",
+            "N",
+            "add_awgn"
+          ]
+        },
+        {
+          "source": "jamsim.jammers",
+          "specifiers": [
+            "JAMMER_REGISTRY"
+          ]
+        },
+        {
+          "source": "jamsim",
+          "specifiers": [
+            "T"
+          ]
+        }
+      ],
+      "exports": [
+        "compute_four_representations",
+        "assign_splits",
+        "main"
+      ],
+      "totalLines": 201,
+      "hasStructuralAnalysis": true
+    },
+    "build_scenarioA_dataset.py": {
+      "filePath": "build_scenarioA_dataset.py",
+      "contentHash": "047242dc0de45856a0cb3ecbd874be70ae8e90e9946b03c1dd97772ce64410b2",
+      "functions": [
+        {
+          "name": "gen_single_tone",
+          "params": [
+            "f_norm"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "gen_lfm",
+          "params": [
+            "f0_norm",
+            "B_norm"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "gen_pulse",
+          "params": [
+            "duty",
+            "n_pulses",
+            "f_norm"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "normalize_power",
+          "params": [
+            "x",
+            "target"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "noise_power_from_jnr",
+          "params": [
+            "jnr_db",
+            "p_jamming"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "make_awgn",
+          "params": [
+            "p_noise",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "scenario_a_pipeline",
+          "params": [
+            "jammer_func",
+            "jnr_db",
+            "**jammer_kwargs"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "compute_iq",
+          "params": [
+            "r"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "compute_stft",
+          "params": [
+            "r",
+            "out_size"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "compute_cwt",
+          "params": [
+            "r",
+            "out_size"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "build_dataset",
+          "params": [],
+          "exported": true,
+          "lineCount": 67
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "h5py",
+          "specifiers": [
+            "h5py"
+          ]
+        },
+        {
+          "source": "scipy",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "scipy.ndimage",
+          "specifiers": [
+            "zoom"
+          ]
+        },
+        {
+          "source": "pywt",
+          "specifiers": [
+            "pywt"
+          ]
+        }
+      ],
+      "exports": [
+        "gen_single_tone",
+        "gen_lfm",
+        "gen_pulse",
+        "normalize_power",
+        "noise_power_from_jnr",
+        "make_awgn",
+        "scenario_a_pipeline",
+        "compute_iq",
+        "compute_stft",
+        "compute_cwt",
+        "build_dataset"
+      ],
+      "totalLines": 227,
+      "hasStructuralAnalysis": true
+    },
+    "build_scenarioB_dataset.py": {
+      "filePath": "build_scenarioB_dataset.py",
+      "contentHash": "eb9c2261e992197d9505cff84481850d586800f09e5ccace66414a0bb34722ad",
+      "functions": [
+        {
+          "name": "rrc_filter",
+          "params": [
+            "beta",
+            "span",
+            "sps"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "gen_bits",
+          "params": [
+            "n_bits"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "bits_needed",
+          "params": [
+            "mod",
+            "sps",
+            "n_carrier"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "generate_useful_signal",
+          "params": [
+            "bits",
+            "mod",
+            "sps",
+            "beta",
+            "n_carrier"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "gen_single_tone",
+          "params": [
+            "f_norm"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "gen_multi_tone",
+          "params": [
+            "K"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "gen_lfm",
+          "params": [
+            "f0_norm",
+            "B_norm"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "gen_wideband_noise",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "gen_comb",
+          "params": [
+            "K",
+            "df_norm",
+            "f0_norm"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "gen_pulse",
+          "params": [
+            "duty",
+            "n_pulses",
+            "f_norm"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "normalize_power",
+          "params": [
+            "x",
+            "target"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "scale_by_sjr_jnr",
+          "params": [
+            "s",
+            "j",
+            "sjr_db",
+            "jnr_db"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "make_awgn",
+          "params": [
+            "p_noise",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "scenario_b_pipeline",
+          "params": [
+            "jammer_func",
+            "sjr_db",
+            "jnr_db",
+            "mod",
+            "**jammer_kwargs"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "compute_iq",
+          "params": [
+            "r"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "compute_stft",
+          "params": [
+            "r",
+            "out_size"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "compute_cwt",
+          "params": [
+            "r",
+            "out_size"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "build_dataset",
+          "params": [],
+          "exported": true,
+          "lineCount": 82
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "h5py",
+          "specifiers": [
+            "h5py"
+          ]
+        },
+        {
+          "source": "scipy",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "scipy.ndimage",
+          "specifiers": [
+            "zoom"
+          ]
+        },
+        {
+          "source": "pywt",
+          "specifiers": [
+            "pywt"
+          ]
+        }
+      ],
+      "exports": [
+        "rrc_filter",
+        "gen_bits",
+        "bits_needed",
+        "generate_useful_signal",
+        "gen_single_tone",
+        "gen_multi_tone",
+        "gen_lfm",
+        "gen_wideband_noise",
+        "gen_comb",
+        "gen_pulse",
+        "normalize_power",
+        "scale_by_sjr_jnr",
+        "make_awgn",
+        "scenario_b_pipeline",
+        "compute_iq",
+        "compute_stft",
+        "compute_cwt",
+        "build_dataset"
+      ],
+      "totalLines": 367,
+      "hasStructuralAnalysis": true
+    },
+    "verify_scenarioA.py": {
+      "filePath": "verify_scenarioA.py",
+      "contentHash": "dc1510495061d4e533d58648991fa1b8c529c8d5aa7bf14348047f0c0685ec2e",
+      "functions": [
+        {
+          "name": "verify",
+          "params": [],
+          "exported": true,
+          "lineCount": 83
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "h5py",
+          "specifiers": [
+            "h5py"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        }
+      ],
+      "exports": [
+        "verify"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "verify_scenarioB.py": {
+      "filePath": "verify_scenarioB.py",
+      "contentHash": "7bd3fd816b59a01ae587726958a943b1280a99eeddad72fde7b2060439d3b0c0",
+      "functions": [
+        {
+          "name": "verify",
+          "params": [],
+          "exported": true,
+          "lineCount": 92
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "h5py",
+          "specifiers": [
+            "h5py"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        }
+      ],
+      "exports": [
+        "verify"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

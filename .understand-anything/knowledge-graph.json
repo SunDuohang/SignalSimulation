@@ -1,0 +1,1783 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "SignalSimulation",
+    "languages": [
+      "h5",
+      "ipynb",
+      "json",
+      "markdown",
+      "python"
+    ],
+    "frameworks": [
+      "PyTorch"
+    ],
+    "description": "Communication jamming modeling project that converts 10 types of jamming signals (8 basic + 2 composite) into Python code, produces 5 signal representations (I/Q, FFT, STFT, SCF, CWT), and packages them as an HDF5 deep learning dataset with PyTorch DataLoader support, implementing the JamRadioML concept.",
+    "analyzedAt": "2026-05-27T03:33:33.297Z",
+    "gitCommitHash": "N/A (not a git repository)"
+  },
+  "nodes": [
+    {
+      "id": "document:开发 文档/build_scenarioA_dataset_使用说明.md",
+      "type": "document",
+      "name": "build_scenarioA_dataset_使用说明.md",
+      "filePath": "开发 文档/build_scenarioA_dataset_使用说明.md",
+      "summary": "Step-by-step user guide for build_scenarioA_dataset.py covering the six-step signal generation pipeline, HDF5 output structure, configuration parameters, core function reference, and instructions for adding new jamming types to the dataset builder.",
+      "tags": [
+        "documentation",
+        "user-guide",
+        "dataset",
+        "hdf5",
+        "jamming-signals"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+      "type": "document",
+      "name": "基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+      "filePath": "开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+      "summary": "Comprehensive literature survey on deep learning-based communication jamming recognition covering 12 jamming signal types, five deep learning input representations, the research landscape from 2017 to 2025, 16 open research gaps, and a 12-month new-researcher roadmap.",
+      "tags": [
+        "documentation",
+        "survey",
+        "deep-learning",
+        "jamming-recognition",
+        "research-gaps"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:开发 文档/通信干扰识别系统建模说明书.md",
+      "type": "document",
+      "name": "通信干扰识别系统建模说明书.md",
+      "filePath": "开发 文档/通信干扰识别系统建模说明书.md",
+      "summary": "Complete modeling specification for the communication jamming recognition system defining the additive received-signal model, power ratio calculations (SJR/JNR/SNR), useful signal and jamming signal generation methodologies, three signal representations (I/Q, STFT, CWT), and HDF5 dataset construction with PyTorch DataLoader integration.",
+      "tags": [
+        "documentation",
+        "system-design",
+        "signal-modeling",
+        "jamming-signals",
+        "dataset-construction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:.claude/logs/session-20260527-4b0667df.md",
+      "type": "document",
+      "name": "session-20260527-4b0667df.md",
+      "filePath": ".claude/logs/session-20260527-4b0667df.md",
+      "summary": "Session work log tracking file changes and next steps for the SignalSimulation project. Tool infrastructure file recording CLAUDE.md memory update needs.",
+      "tags": [
+        "work-log",
+        "infrastructure",
+        "session-record"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.claude/settings.local.json",
+      "type": "config",
+      "name": "settings.local.json",
+      "filePath": ".claude/settings.local.json",
+      "summary": "Local Claude Code permissions configuration granting filesystem and shell access for the understand-anything analysis workflow in the SignalSimulation project.",
+      "tags": [
+        "configuration",
+        "permissions",
+        "tool-infrastructure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ipynb_checkpoints/场景A_干扰生成流程演示-checkpoint.ipynb",
+      "type": "file",
+      "name": "场景A_干扰生成流程演示-checkpoint.ipynb",
+      "filePath": ".ipynb_checkpoints/场景A_干扰生成流程演示-checkpoint.ipynb",
+      "summary": "Auto-saved checkpoint of the Scenario A jamming generation flow demonstration notebook.",
+      "tags": [
+        "checkpoint",
+        "notebook",
+        "auto-generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (1)-checkpoint.ipynb",
+      "type": "file",
+      "name": "场景B_干扰生成流程演示 (1)-checkpoint.ipynb",
+      "filePath": ".ipynb_checkpoints/场景B_干扰生成流程演示 (1)-checkpoint.ipynb",
+      "summary": "Auto-saved checkpoint (version 1) of the Scenario B jamming generation flow demonstration notebook.",
+      "tags": [
+        "checkpoint",
+        "notebook",
+        "auto-generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (2)-checkpoint.ipynb",
+      "type": "file",
+      "name": "场景B_干扰生成流程演示 (2)-checkpoint.ipynb",
+      "filePath": ".ipynb_checkpoints/场景B_干扰生成流程演示 (2)-checkpoint.ipynb",
+      "summary": "Auto-saved checkpoint (version 2) of the Scenario B jamming generation flow demonstration notebook.",
+      "tags": [
+        "checkpoint",
+        "notebook",
+        "auto-generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (3)-checkpoint.ipynb",
+      "type": "file",
+      "name": "场景B_干扰生成流程演示 (3)-checkpoint.ipynb",
+      "filePath": ".ipynb_checkpoints/场景B_干扰生成流程演示 (3)-checkpoint.ipynb",
+      "summary": "Auto-saved checkpoint (version 3) of the Scenario B jamming generation flow demonstration notebook.",
+      "tags": [
+        "checkpoint",
+        "notebook",
+        "auto-generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.ipynb_checkpoints/干扰生成流程演示-checkpoint.ipynb",
+      "type": "file",
+      "name": "干扰生成流程演示-checkpoint.ipynb",
+      "filePath": ".ipynb_checkpoints/干扰生成流程演示-checkpoint.ipynb",
+      "summary": "Auto-saved checkpoint of the general jamming generation flow demonstration notebook.",
+      "tags": [
+        "checkpoint",
+        "notebook",
+        "auto-generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.understand-anything/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "Ignore pattern configuration for the understand-anything analysis tool, defining glob patterns for files and directories to exclude from codebase scanning.",
+      "tags": [
+        "configuration",
+        "tool-infrastructure",
+        "ignore-rules"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:场景A_干扰生成流程演示.ipynb",
+      "type": "file",
+      "name": "场景A_干扰生成流程演示.ipynb",
+      "filePath": "场景A_干扰生成流程演示.ipynb",
+      "summary": "Step-by-step Jupyter notebook demonstrating the Scenario A (jamming-only) signal generation pipeline: walks through jammer physical modeling, power normalization, JNR-to-noise derivation, and I/Q/STFT/CWT representation computation for 3 jammer types with rich educational annotations.",
+      "tags": [
+        "notebook",
+        "demo",
+        "scenario-a",
+        "signal-processing",
+        "visualization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "file",
+      "name": "场景B_干扰生成流程演示.ipynb",
+      "filePath": "场景B_干扰生成流程演示.ipynb",
+      "summary": "Comprehensive Jupyter notebook walking through the Scenario B (signal+jamming+noise) pipeline with full communication signal chain (bit generation, BPSK/QPSK/OFDM modulation, RRC pulse shaping), six jammer types, dual SJR/JNR parameter control, and three-representation visualization.",
+      "tags": [
+        "notebook",
+        "demo",
+        "scenario-b",
+        "signal-processing",
+        "visualization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:干扰类型建模与时频分析.ipynb",
+      "type": "file",
+      "name": "干扰类型建模与时频分析.ipynb",
+      "filePath": "干扰类型建模与时频分析.ipynb",
+      "summary": "Main analysis notebook providing physical-to-mathematical-to-code modeling of all 10 communication jamming types (8 basic: ST, MT, LFM, WBN, PBNJ, Comb, Pulse, Sweep; 2 composite: noise+multi-tone, comb+pulse), with detailed I/Q/STFT/CWT representations and a side-by-side STFT fingerprint comparison grid.",
+      "tags": [
+        "notebook",
+        "jamming-modeling",
+        "time-frequency-analysis",
+        "visualization",
+        "signal-processing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:干扰生成流程演示.ipynb",
+      "type": "file",
+      "name": "干扰生成流程演示.ipynb",
+      "filePath": "干扰生成流程演示.ipynb",
+      "summary": "Simplified Scenario B demonstration notebook covering the two-jammer (single-tone, LFM) signal generation pipeline with BPSK/QPSK modulation, RRC pulse shaping, and dual SJR/JNR parameter scaling with three-representation plots.",
+      "tags": [
+        "notebook",
+        "demo",
+        "scenario-b",
+        "signal-processing",
+        "visualization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:build_dataset.py",
+      "type": "file",
+      "name": "build_dataset.py",
+      "filePath": "build_dataset.py",
+      "summary": "JamRadioML-style HDF5 dataset generator that produces 4 signal representations (I/Q 2-channel, STFT spectrogram, SCF cyclic spectrum, CWT scalogram) for 10 jamming types across multiple SNR levels with stratified train/val/test splits.",
+      "tags": [
+        "dataset-generation",
+        "hdf5",
+        "signal-processing",
+        "build-script"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:build_scenarioA_dataset.py",
+      "type": "file",
+      "name": "build_scenarioA_dataset.py",
+      "filePath": "build_scenarioA_dataset.py",
+      "summary": "Scenario A dataset builder generating HDF5 files from 3 jammer types crossed with JNR and frequency grids, computing I/Q, STFT, and CWT representations for jamming-only signals r(t)=j(t)+w(t).",
+      "tags": [
+        "dataset-generation",
+        "hdf5",
+        "scenario-a",
+        "signal-processing",
+        "build-script"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:build_scenarioB_dataset.py",
+      "type": "file",
+      "name": "build_scenarioB_dataset.py",
+      "filePath": "build_scenarioB_dataset.py",
+      "summary": "Scenario B dataset builder generating HDF5 files from a six-dimensional parameter space (6 jammer types x 3 modulation schemes x SJR grid x JNR grid x frequency grid x repeats), producing communication+jamming+noise mixtures with three signal representations.",
+      "tags": [
+        "dataset-generation",
+        "hdf5",
+        "scenario-b",
+        "signal-processing",
+        "build-script"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:jamradioml.h5",
+      "type": "file",
+      "name": "jamradioml.h5",
+      "filePath": "jamradioml.h5",
+      "summary": "Primary JamRadioML HDF5 dataset containing 10 jamming type samples with 4 representations: I/Q (float16, shape Mx2xN), STFT (float32, Mx128x128 dB spectrogram), SCF (float32, Mx128x128 cyclic spectrum), and CWT (float32, Mx128x128 scalogram), plus int64 labels, float32 SNR values, and int8 train/val/test split assignments with class_names/sampling metadata attributes.",
+      "tags": [
+        "dataset",
+        "hdf5",
+        "binary-data",
+        "jamradioml",
+        "signal-representations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview documentation covering installation, three workflows (visualization with demo.py, HDF5 dataset generation with build_dataset.py, PyTorch DataLoader training), HDF5 dataset structure, key engineering decisions (numerical matrices over PNGs, unnormalized storage, float16 for I/Q, stratified splits), and five DataLoader representation modes.",
+      "tags": [
+        "documentation",
+        "readme",
+        "entry-point",
+        "overview",
+        "project-structure"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scenarioA_dataset/scenarioA.h5",
+      "type": "file",
+      "name": "scenarioA.h5",
+      "filePath": "scenarioA_dataset/scenarioA.h5",
+      "summary": "Scenario A HDF5 dataset containing jamming-only signal samples with 3 representations (I/Q 2-channel, STFT spectrogram, CWT scalogram) across jammer types, JNR levels, and frequency parameters, plus labels and split assignments.",
+      "tags": [
+        "dataset",
+        "hdf5",
+        "binary-data",
+        "scenario-a",
+        "signal-representations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scenarioA.h5",
+      "type": "file",
+      "name": "scenarioA.h5",
+      "filePath": "scenarioA.h5",
+      "summary": "Root-level copy of the Scenario A HDF5 dataset with jamming-only signal samples, I/Q/STFT/CWT representations, and multi-dimensional parameter labeling. Duplicate of scenarioA_dataset/scenarioA.h5.",
+      "tags": [
+        "dataset",
+        "hdf5",
+        "binary-data",
+        "scenario-a",
+        "signal-representations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scenarioB_dataset/scenarioB.h5",
+      "type": "file",
+      "name": "scenarioB.h5",
+      "filePath": "scenarioB_dataset/scenarioB.h5",
+      "summary": "Scenario B HDF5 dataset containing communication+jamming+noise mixture samples with 3 representations (I/Q 2-channel, STFT spectrogram, CWT scalogram) across 6 jammer types, 3 modulation schemes, SJR/JNR levels, and frequency parameters.",
+      "tags": [
+        "dataset",
+        "hdf5",
+        "binary-data",
+        "scenario-b",
+        "signal-representations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scenarioB.h5",
+      "type": "file",
+      "name": "scenarioB.h5",
+      "filePath": "scenarioB.h5",
+      "summary": "Root-level copy of the Scenario B HDF5 dataset with communication+jamming+noise mixture samples and three signal representations. Duplicate of scenarioB_dataset/scenarioB.h5.",
+      "tags": [
+        "dataset",
+        "hdf5",
+        "binary-data",
+        "scenario-b",
+        "signal-representations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:verify_scenarioA.py",
+      "type": "file",
+      "name": "verify_scenarioA.py",
+      "filePath": "verify_scenarioA.py",
+      "summary": "Validation script that opens the Scenario A HDF5 dataset, inspects structure/shape/dtype integrity, reports sample distributions across JNR and frequency dimensions, verifies value ranges for each representation, and generates a three-panel visualization of one sample's I/Q, STFT, and CWT.",
+      "tags": [
+        "verification",
+        "data-validation",
+        "testing",
+        "scenario-a"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:verify_scenarioB.py",
+      "type": "file",
+      "name": "verify_scenarioB.py",
+      "filePath": "verify_scenarioB.py",
+      "summary": "Validation script that opens the Scenario B HDF5 dataset, inspects the six-dimensional parameter space (type, modulation, SJR, JNR, frequency, repeat), validates data integrity, and generates a three-panel visualization confirming correct representation computation.",
+      "tags": [
+        "verification",
+        "data-validation",
+        "testing",
+        "scenario-b"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_dataset.py:compute_four_representations",
+      "type": "function",
+      "name": "compute_four_representations",
+      "filePath": "build_dataset.py",
+      "lineRange": [
+        77,
+        98
+      ],
+      "summary": "Computes all four signal representations (I/Q 2-channel stack, STFT dB spectrogram, SCF cyclic spectrum, CWT scalogram) from a received complex baseband signal, resizing each time-frequency representation to a fixed output dimension.",
+      "tags": [
+        "signal-representation",
+        "time-frequency",
+        "transform",
+        "multi-modal"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_dataset.py:assign_splits",
+      "type": "function",
+      "name": "assign_splits",
+      "filePath": "build_dataset.py",
+      "lineRange": [
+        101,
+        119
+      ],
+      "summary": "Generates stratified train/val/test split assignments for N samples given a target ratio tuple, using deterministic count computation and random shuffling to ensure balanced class representation.",
+      "tags": [
+        "data-splitting",
+        "utility",
+        "stratification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_dataset.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "build_dataset.py",
+      "lineRange": [
+        122,
+        196
+      ],
+      "summary": "Orchestrates the full JamRadioML dataset build: iterates over all 10 jamming types from JAMMER_REGISTRY across configured SNR levels, applies AWGN, computes four signal representations, writes results to an HDF5 file with metadata attributes (class_names, fs, N, img_size), and reports timing and file size.",
+      "tags": [
+        "dataset-generation",
+        "orchestration",
+        "entry-point",
+        "hdf5"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:gen_single_tone",
+      "type": "function",
+      "name": "gen_single_tone",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        49,
+        52
+      ],
+      "summary": "Generates a single-tone continuous-wave jamming signal at a specified normalized frequency with randomized initial phase.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "single-tone"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:gen_lfm",
+      "type": "function",
+      "name": "gen_lfm",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        54,
+        59
+      ],
+      "summary": "Generates a linear frequency modulated (LFM) chirp jamming signal sweeping linearly from start frequency f0 to f0+B with quadratic phase accumulation.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "lfm",
+        "chirp"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:gen_pulse",
+      "type": "function",
+      "name": "gen_pulse",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        61,
+        69
+      ],
+      "summary": "Generates a pulsed jamming signal with configurable duty cycle and pulse count, multiplying a continuous-wave carrier by a rectangular on-off envelope.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "pulse"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:normalize_power",
+      "type": "function",
+      "name": "normalize_power",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        74,
+        77
+      ],
+      "summary": "Normalizes a complex signal's average power to a target value, establishing a common baseline so that subsequent SJR/JNR scaling has well-defined meaning.",
+      "tags": [
+        "utility",
+        "power-normalization",
+        "signal-conditioning"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:noise_power_from_jnr",
+      "type": "function",
+      "name": "noise_power_from_jnr",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        80,
+        85
+      ],
+      "summary": "Derives the required noise power from a target JNR (dB) value given a known jamming power, implementing the inverse calculation central to the Scenario A pipeline.",
+      "tags": [
+        "utility",
+        "power-control",
+        "jnr"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:make_awgn",
+      "type": "function",
+      "name": "make_awgn",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        88,
+        94
+      ],
+      "summary": "Generates complex additive white Gaussian noise with specified total power by independently sampling real and imaginary components with appropriate variance.",
+      "tags": [
+        "utility",
+        "noise-generation",
+        "awgn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:scenario_a_pipeline",
+      "type": "function",
+      "name": "scenario_a_pipeline",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        99,
+        110
+      ],
+      "summary": "Executes the complete Scenario A six-step pipeline: generates jammer, normalizes power, derives noise from JNR, synthesizes AWGN, and produces the received signal r(t) = j(t) + w(t).",
+      "tags": [
+        "pipeline",
+        "orchestration",
+        "scenario-a",
+        "signal-synthesis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:compute_iq",
+      "type": "function",
+      "name": "compute_iq",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        116,
+        118
+      ],
+      "summary": "Converts a complex baseband signal into a 2-channel real-valued I/Q stack (channel 0 = real, channel 1 = imaginary) for neural network input.",
+      "tags": [
+        "signal-representation",
+        "iq",
+        "preprocessing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:compute_stft",
+      "type": "function",
+      "name": "compute_stft",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        121,
+        129
+      ],
+      "summary": "Computes the STFT magnitude spectrogram in dB scale, applies fftshift for centered frequency axis, and bicubic-zooms to a fixed output dimension for uniform neural network input.",
+      "tags": [
+        "signal-representation",
+        "stft",
+        "time-frequency",
+        "spectrogram"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:compute_cwt",
+      "type": "function",
+      "name": "compute_cwt",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        132,
+        139
+      ],
+      "summary": "Computes the continuous wavelet transform scalogram using the complex Morlet (cmor1.5-1.0) wavelet with logarithmically-spaced scales and resizes to a fixed output dimension.",
+      "tags": [
+        "signal-representation",
+        "cwt",
+        "wavelet",
+        "scalogram"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioA_dataset.py:build_dataset",
+      "type": "function",
+      "name": "build_dataset",
+      "filePath": "build_scenarioA_dataset.py",
+      "lineRange": [
+        156,
+        222
+      ],
+      "summary": "Orchestrates the full Scenario A dataset generation: iterates over jammer types crossed with JNR and frequency grids, invokes the pipeline for each combination, computes three representations, and writes all samples with metadata to an HDF5 file.",
+      "tags": [
+        "dataset-generation",
+        "orchestration",
+        "entry-point",
+        "hdf5",
+        "scenario-a"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:rrc_filter",
+      "type": "function",
+      "name": "rrc_filter",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        60,
+        76
+      ],
+      "summary": "Constructs a root-raised-cosine (RRC) pulse-shaping filter with configurable roll-off factor, symbol span, and samples-per-symbol, handling the t=0 and t=1/(4*beta) singularities analytically, with energy normalization.",
+      "tags": [
+        "filter-design",
+        "rrc",
+        "pulse-shaping",
+        "communication"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_bits",
+      "type": "function",
+      "name": "gen_bits",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        79,
+        81
+      ],
+      "summary": "Generates a sequence of n random binary bits (0/1) representing information to be transmitted over the communication channel.",
+      "tags": [
+        "signal-generation",
+        "bit-generation",
+        "communication"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:bits_needed",
+      "type": "function",
+      "name": "bits_needed",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        84,
+        93
+      ],
+      "summary": "Calculates the number of bits required to generate a signal of length N samples for a given modulation scheme (BPSK: 1 bit/symbol, QPSK: 2 bits/symbol, OFDM: 1 bit/subcarrier).",
+      "tags": [
+        "utility",
+        "modulation",
+        "bit-calculation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:generate_useful_signal",
+      "type": "function",
+      "name": "generate_useful_signal",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        96,
+        128
+      ],
+      "summary": "Implements the full digital communication transmit chain: constellation mapping (BPSK/QPSK/OFDM), RRC pulse shaping with upsampling and convolution, and output power normalization to produce a band-limited complex baseband communication signal.",
+      "tags": [
+        "signal-generation",
+        "modulation",
+        "pulse-shaping",
+        "communication",
+        "ofdm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_single_tone",
+      "type": "function",
+      "name": "gen_single_tone",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        134,
+        137
+      ],
+      "summary": "Generates a single-tone continuous-wave jamming signal with randomized phase at a specified normalized frequency.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "single-tone"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_multi_tone",
+      "type": "function",
+      "name": "gen_multi_tone",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        140,
+        147
+      ],
+      "summary": "Generates a multi-tone jamming signal by superimposing K independent carriers with random frequencies, amplitudes, and phases.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "multi-tone"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_lfm",
+      "type": "function",
+      "name": "gen_lfm",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        150,
+        155
+      ],
+      "summary": "Generates a linear frequency modulated chirp jamming signal with configurable start frequency and bandwidth.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "lfm",
+        "chirp"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_wideband_noise",
+      "type": "function",
+      "name": "gen_wideband_noise",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        158,
+        160
+      ],
+      "summary": "Generates a wideband barrage noise jamming signal as complex Gaussian noise with unit power and flat power spectral density across the entire band.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "wideband-noise"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_comb",
+      "type": "function",
+      "name": "gen_comb",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        163,
+        169
+      ],
+      "summary": "Generates a comb jamming signal as K equally-spaced spectral lines spanning from f0 to f0+(K-1)*df with random per-tone phases, targeting OFDM and frequency-hopping systems.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "comb",
+        "multi-tone"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:gen_pulse",
+      "type": "function",
+      "name": "gen_pulse",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        172,
+        180
+      ],
+      "summary": "Generates a pulsed jamming signal with configurable duty cycle and pulse count by gating a continuous carrier with a periodic rectangular envelope.",
+      "tags": [
+        "signal-generation",
+        "jammer",
+        "pulse"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:normalize_power",
+      "type": "function",
+      "name": "normalize_power",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        186,
+        189
+      ],
+      "summary": "Normalizes a complex signal's average power to a target value, providing a common baseline for meaningful SJR/JNR scaling.",
+      "tags": [
+        "utility",
+        "power-normalization",
+        "signal-conditioning"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:scale_by_sjr_jnr",
+      "type": "function",
+      "name": "scale_by_sjr_jnr",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        192,
+        202
+      ],
+      "summary": "Implements the dual-parameter power control logic: takes power-normalized signal and jammer, derives jammer power from SJR and noise power from JNR, and returns the scaled components with the noise power value.",
+      "tags": [
+        "power-control",
+        "sjr",
+        "jnr",
+        "signal-scaling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:make_awgn",
+      "type": "function",
+      "name": "make_awgn",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        205,
+        208
+      ],
+      "summary": "Generates complex additive white Gaussian noise with specified total power by independent real/imaginary sampling.",
+      "tags": [
+        "utility",
+        "noise-generation",
+        "awgn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:scenario_b_pipeline",
+      "type": "function",
+      "name": "scenario_b_pipeline",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        214,
+        232
+      ],
+      "summary": "Executes the complete Scenario B six-step pipeline: generates communication signal and jammer independently, normalizes both to unit power, applies SJR/JNR scaling, and synthesizes r(t) = s(t) + j(t) + w(t).",
+      "tags": [
+        "pipeline",
+        "orchestration",
+        "scenario-b",
+        "signal-synthesis"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:compute_iq",
+      "type": "function",
+      "name": "compute_iq",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        238,
+        240
+      ],
+      "summary": "Converts a complex baseband signal into a 2-channel real-valued I/Q stack for neural network consumption.",
+      "tags": [
+        "signal-representation",
+        "iq",
+        "preprocessing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:compute_stft",
+      "type": "function",
+      "name": "compute_stft",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        243,
+        251
+      ],
+      "summary": "Computes the STFT magnitude spectrogram in dB with centered frequency axis and bicubic resizing to a fixed output dimension.",
+      "tags": [
+        "signal-representation",
+        "stft",
+        "time-frequency",
+        "spectrogram"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:compute_cwt",
+      "type": "function",
+      "name": "compute_cwt",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        254,
+        261
+      ],
+      "summary": "Computes the CWT scalogram using complex Morlet wavelet with log-spaced scales and resizes to a fixed output dimension.",
+      "tags": [
+        "signal-representation",
+        "cwt",
+        "wavelet",
+        "scalogram"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build_scenarioB_dataset.py:build_dataset",
+      "type": "function",
+      "name": "build_dataset",
+      "filePath": "build_scenarioB_dataset.py",
+      "lineRange": [
+        281,
+        362
+      ],
+      "summary": "Orchestrates the full Scenario B six-dimensional dataset generation: iterates over jammer types, modulation schemes, SJR/JNR/frequency grids with repeats, invokes scenario_b_pipeline for each combination, writes three representations with rich metadata (including modulation labels) to HDF5.",
+      "tags": [
+        "dataset-generation",
+        "orchestration",
+        "entry-point",
+        "hdf5",
+        "scenario-b"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:verify_scenarioA.py:verify",
+      "type": "function",
+      "name": "verify",
+      "filePath": "verify_scenarioA.py",
+      "lineRange": [
+        25,
+        107
+      ],
+      "summary": "Validates the Scenario A HDF5 dataset by inspecting dataset keys and shapes, verifying dtype correctness, reporting sample distributions across jammer types/JNR levels/frequency parameters, checking value ranges for I/Q/STFT/CWT tensors, and generating a three-panel matplotlib visualization saved to disk.",
+      "tags": [
+        "verification",
+        "data-validation",
+        "visualization",
+        "scenario-a"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:verify_scenarioB.py:verify",
+      "type": "function",
+      "name": "verify",
+      "filePath": "verify_scenarioB.py",
+      "lineRange": [
+        25,
+        116
+      ],
+      "summary": "Validates the Scenario B HDF5 dataset by inspecting the six-dimensional parameter space, reporting modulation/SJR/JNR/frequency distributions, verifying representation value ranges, and generating a three-panel sample visualization confirming correct data generation.",
+      "tags": [
+        "verification",
+        "data-validation",
+        "visualization",
+        "scenario-b"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:开发 文档/build_scenarioA_dataset_使用说明.md",
+      "target": "document:开发 文档/通信干扰识别系统建模说明书.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+      "target": "document:开发 文档/通信干扰识别系统建模说明书.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+      "target": "document:开发 文档/build_scenarioA_dataset_使用说明.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:compute_four_representations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:assign_splits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:compute_four_representations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:assign_splits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "function:build_dataset.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_single_tone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_lfm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_pulse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:normalize_power",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:noise_power_from_jnr",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:make_awgn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:scenario_a_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_iq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_stft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_cwt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:build_dataset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_single_tone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_lfm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:gen_pulse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:normalize_power",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:noise_power_from_jnr",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:make_awgn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:scenario_a_pipeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_iq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_stft",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:compute_cwt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "function:build_scenarioA_dataset.py:build_dataset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:rrc_filter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_bits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:bits_needed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:generate_useful_signal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_single_tone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_multi_tone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_lfm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_wideband_noise",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_comb",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_pulse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:normalize_power",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:scale_by_sjr_jnr",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:make_awgn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:scenario_b_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_iq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_stft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_cwt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:build_dataset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:rrc_filter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_bits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:bits_needed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:generate_useful_signal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_single_tone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_multi_tone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_lfm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_wideband_noise",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_comb",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:gen_pulse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:normalize_power",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:scale_by_sjr_jnr",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:make_awgn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:scenario_b_pipeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_iq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_stft",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:compute_cwt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "function:build_scenarioB_dataset.py:build_dataset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:verify_scenarioA.py",
+      "target": "function:verify_scenarioA.py:verify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:verify_scenarioA.py",
+      "target": "function:verify_scenarioA.py:verify",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:verify_scenarioB.py",
+      "target": "function:verify_scenarioB.py:verify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:verify_scenarioB.py",
+      "target": "function:verify_scenarioB.py:verify",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:.ipynb_checkpoints/场景A_干扰生成流程演示-checkpoint.ipynb",
+      "target": "file:场景A_干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (1)-checkpoint.ipynb",
+      "target": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (2)-checkpoint.ipynb",
+      "target": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (3)-checkpoint.ipynb",
+      "target": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.ipynb_checkpoints/干扰生成流程演示-checkpoint.ipynb",
+      "target": "file:干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:场景A_干扰生成流程演示.ipynb",
+      "target": "file:build_scenarioA_dataset.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:场景B_干扰生成流程演示.ipynb",
+      "target": "file:build_scenarioB_dataset.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:干扰类型建模与时频分析.ipynb",
+      "target": "file:build_dataset.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:干扰生成流程演示.ipynb",
+      "target": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:build_dataset.py",
+      "target": "file:jamradioml.h5",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "file:scenarioA_dataset/scenarioA.h5",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "file:scenarioB_dataset/scenarioB.h5",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scenarioA.h5",
+      "target": "file:scenarioA_dataset/scenarioA.h5",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scenarioB.h5",
+      "target": "file:scenarioB_dataset/scenarioB.h5",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:README.md",
+      "target": "file:场景A_干扰生成流程演示.ipynb",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:README.md",
+      "target": "file:场景B_干扰生成流程演示.ipynb",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:README.md",
+      "target": "file:干扰类型建模与时频分析.ipynb",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:README.md",
+      "target": "file:build_dataset.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:README.md",
+      "target": "file:jamradioml.h5",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scenarioA_dataset/scenarioA.h5",
+      "target": "file:verify_scenarioA.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:build_scenarioA_dataset.py",
+      "target": "file:verify_scenarioA.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scenarioB_dataset/scenarioB.h5",
+      "target": "file:verify_scenarioB.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:build_scenarioB_dataset.py",
+      "target": "file:verify_scenarioB.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Project documentation, research survey, modeling specification, user guide, and README providing the knowledge foundation for the SignalSimulation communication jamming recognition system.",
+      "nodeIds": [
+        "document:开发 文档/build_scenarioA_dataset_使用说明.md",
+        "document:开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+        "document:开发 文档/通信干扰识别系统建模说明书.md",
+        "file:README.md"
+      ]
+    },
+    {
+      "id": "layer:exploration",
+      "name": "Exploration & Demo",
+      "description": "Jupyter notebooks demonstrating jamming signal physical-to-code modeling, time-frequency analysis (I/Q, STFT, CWT), scenario-specific generation pipelines, and multi-jammer comparison visualizations.",
+      "nodeIds": [
+        "file:场景A_干扰生成流程演示.ipynb",
+        "file:场景B_干扰生成流程演示.ipynb",
+        "file:干扰类型建模与时频分析.ipynb",
+        "file:干扰生成流程演示.ipynb"
+      ]
+    },
+    {
+      "id": "layer:dataset-pipeline",
+      "name": "Dataset Pipeline",
+      "description": "Python scripts that generate JamRadioML HDF5 datasets by parameterizing jamming types, signal representations, and SNR/JNR/SJR grids with stratified train/val/test splits, plus verification scripts that validate output data integrity.",
+      "nodeIds": [
+        "file:build_dataset.py",
+        "file:build_scenarioA_dataset.py",
+        "file:build_scenarioB_dataset.py",
+        "file:verify_scenarioA.py",
+        "file:verify_scenarioB.py"
+      ]
+    },
+    {
+      "id": "layer:output-data",
+      "name": "Output Data",
+      "description": "Generated HDF5 binary datasets containing jamming signal samples with multi-representation tensors (I/Q, STFT, SCF, CWT), metadata labels, and train/val/test split assignments for deep learning model consumption.",
+      "nodeIds": [
+        "file:jamradioml.h5",
+        "file:scenarioA_dataset/scenarioA.h5",
+        "file:scenarioA.h5",
+        "file:scenarioB_dataset/scenarioB.h5",
+        "file:scenarioB.h5"
+      ]
+    },
+    {
+      "id": "layer:infrastructure",
+      "name": "Project Infrastructure",
+      "description": "Development environment configuration, tool infrastructure files, auto-generated Jupyter notebook checkpoints, and session work logs supporting the SignalSimulation project workflow.",
+      "nodeIds": [
+        "file:.claude/logs/session-20260527-4b0667df.md",
+        "config:.claude/settings.local.json",
+        "file:.understand-anything/.understandignore",
+        "file:.ipynb_checkpoints/场景A_干扰生成流程演示-checkpoint.ipynb",
+        "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (1)-checkpoint.ipynb",
+        "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (2)-checkpoint.ipynb",
+        "file:.ipynb_checkpoints/场景B_干扰生成流程演示 (3)-checkpoint.ipynb",
+        "file:.ipynb_checkpoints/干扰生成流程演示-checkpoint.ipynb"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with the README to understand the project's purpose: modeling 10 types of communication jamming signals, producing 5 signal representations (I/Q, FFT, STFT, SCF, CWT), and packaging them as the JamRadioML HDF5 deep learning dataset. The README outlines three workflows -- visualization via demo.py, dataset generation via build_dataset.py, and PyTorch DataLoader training -- along with key engineering decisions such as storing numeric matrices instead of PNGs to preserve dynamic range and using float16 for I/Q data to halve storage volume.",
+      "nodeIds": [
+        "file:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Research Foundation & Mathematical Modeling",
+      "description": "These three documents form the theoretical backbone of the project. The literature survey maps the research landscape from 2017 to 2025, identifying 12 jamming signal types, five deep learning input representations, and 16 open research gaps. The modeling specification translates that survey into a concrete mathematical framework: the additive received-signal model, power ratio calculations (SJR/JNR/SNR), and signal generation methodologies for both useful signals and jammers. The user guide then connects theory to practice with step-by-step instructions for the dataset builder pipeline.",
+      "nodeIds": [
+        "document:开发 文档/基于深度学习的通信干扰识别研究现状、空白与未来方向的综合调研.md",
+        "document:开发 文档/通信干扰识别系统建模说明书.md",
+        "document:开发 文档/build_scenarioA_dataset_使用说明.md"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Jamming Type Physical-to-Code Modeling",
+      "description": "The main analysis notebook is the project's conceptual centerpiece, walking through the physical-to-mathematical-to-code modeling of all 10 communication jamming types (8 basic + 2 composite). It produces detailed I/Q, STFT, and CWT representations for each jammer, culminating in a side-by-side STFT fingerprint comparison grid that reveals the distinct time-frequency signatures distinguishing each jamming type. This notebook is the bridge between the mathematical theory in Step 2 and the automated pipelines that follow.",
+      "nodeIds": [
+        "file:干扰类型建模与时频分析.ipynb"
+      ],
+      "languageLesson": "Jupyter notebooks in signal processing research serve a dual role: they are both executable code and pedagogical documents. The inline Matplotlib visualizations provide immediate qualitative feedback on signal correctness -- essential when debugging complex waveform generators where numerical validation alone may miss subtle artifacts."
+    },
+    {
+      "order": 4,
+      "title": "Scenario-Based Signal Generation Demonstrations",
+      "description": "Three demonstration notebooks bring the jamming models to life through interactive, parameterized signal generation pipelines. The Scenario A notebook demonstrates a jamming-only pipeline with physical jammer modeling and power normalization for 3 jammer types. The Scenario B notebook extends this to the full communication chain (signal + jamming + noise) with 6 jammer types, dual SJR/JNR parameter control, and three-representation visualization. A simplified notebook focuses on two exemplar jammers (single-tone and LFM) with BPSK/QPSK modulation and RRC pulse shaping, making it the best entry point for understanding the core generation loop before tackling the full pipeline.",
+      "nodeIds": [
+        "file:场景A_干扰生成流程演示.ipynb",
+        "file:场景B_干扰生成流程演示.ipynb",
+        "file:干扰生成流程演示.ipynb"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "HDF5 Dataset Generation Pipeline",
+      "description": "Three builder scripts automate the production of JamRadioML HDF5 datasets by systematically crossing jamming types with SNR/JNR/SJR grids, computing multiple signal representations per sample, and assigning stratified train/val/test splits. The primary build_dataset.py generates the full JamRadioML dataset with 4 representations (I/Q, STFT, SCF, CWT) across 10 jamming types and multiple SNR levels. The Scenario A builder explores a 3D parameter space (jammer type x JNR x frequency), while the Scenario B builder navigates a six-dimensional space (6 jammer types x 3 modulation schemes x SJR grid x JNR grid x frequency grid x repeats), producing communication-plus-jamming-plus-noise mixtures. Together they demonstrate how parameterized dataset construction enables systematic experimentation across signal conditions.",
+      "nodeIds": [
+        "file:build_dataset.py",
+        "file:build_scenarioA_dataset.py",
+        "file:build_scenarioB_dataset.py"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Dataset Integrity Verification",
+      "description": "After dataset generation, the two verification scripts validate that the output HDF5 files are structurally sound and semantically correct. Each script inspects the internal hierarchy, shape/dtype consistency, and sample distribution across parameter axes, then generates a three-panel visualization (one per representation) confirming that the computed I/Q, STFT, and CWT tensors match expectations. These verification scripts are essential quality gates: they catch parameterization bugs (e.g., misaligned parameter grids) and representation computation errors before the data reaches a training pipeline, where silent corruption would waste experimentation cycles.",
+      "nodeIds": [
+        "file:verify_scenarioA.py",
+        "file:verify_scenarioB.py"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Output Data Products: The JamRadioML Datasets",
+      "description": "The tour concludes with the three HDF5 datasets that are the project's final deliverable. The primary jamradioml.h5 contains 10 jamming type samples with 4 representations (I/Q in float16, STFT/SCF/CWT in float32 dB-scaled matrices), integer labels, SNR metadata, and train/val/test split assignments -- all designed for direct consumption by PyTorch DataLoader. The Scenario A and Scenario B datasets capture jamming-only and full-mixture regimes respectively, each with their own parameter spaces. These HDF5 files embody the project's core engineering philosophy: store numeric matrices (not lossy PNGs), preserve raw un-normalized data to allow flexible per-experiment normalization strategies, and structure metadata to support stratified sampling across signal conditions.",
+      "nodeIds": [
+        "file:jamradioml.h5",
+        "file:scenarioA_dataset/scenarioA.h5",
+        "file:scenarioB_dataset/scenarioB.h5"
+      ],
+      "languageLesson": "HDF5 is the standard format for large-scale scientific datasets because it supports hierarchical grouping, chunked I/O for out-of-core access, and per-dataset compression filters. In this project, I/Q samples use float16 (half-precision) because the raw waveform randomness resists gzip compression, so halving the byte count is more effective than lossless compression. The 2D representations (STFT, SCF, CWT) use float32 to preserve the dynamic range needed for dB-scale spectrograms."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(node \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-tour-analyze.js\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-tour-input.json\" \"d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-tour-results.json\")",
+      "Bash(node d:/workspace/claude/SignalSimulation/.understand-anything/tmp/ua-inline-validate.cjs d:/workspace/claude/SignalSimulation/.understand-anything/intermediate/assembled-graph.json d:/workspace/claude/SignalSimulation/.understand-anything/intermediate/review.json)",
+      "Bash(node C:/Users/39851/.claude/plugins/cache/understand-anything/understand-anything/2.7.5/skills/understand/build-fingerprints.mjs d:/workspace/claude/SignalSimulation/.understand-anything/intermediate/fingerprint-input.json)"
+    ]
+  }
+}
